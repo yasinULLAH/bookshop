@@ -1,19 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
 
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="A complete Bookshop Management Web App with IndexedDB for offline use. Manage books, customers, sales, suppliers, purchase orders, reports, and expenses.">
-    <meta name="keywords"
-        content="Bookshop, Management, Web App, IndexedDB, Offline, Books, Customers, Sales, Reports, Inventory, Suppliers, Purchase Orders, Expenses, Promotions, Analytics">
-    <meta name="author" content="Yasin Ullah, Pakistan">
-    <title>Bookshop Management</title>
-    <link rel="icon"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232a9d8f' d='M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2m-1 15H7V5h10v12M9 7h6v2H9V7m0 4h6v2H9v-2m0 4h6v2H9v-2z'/%3E%3C/svg%3E"
-        type="image/svg+xml">
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="A complete Bookshop Management Web App with IndexedDB for offline use. Manage books, customers, sales, suppliers, purchase orders, reports, and expenses." name="description"/>
+<meta content="Bookshop, Management, Web App, IndexedDB, Offline, Books, Customers, Sales, Reports, Inventory, Suppliers, Purchase Orders, Expenses, Promotions, Analytics" name="keywords"/>
+<meta content="Yasin Ullah, Pakistan" name="author"/>
+<title>Bookshop Management</title>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232a9d8f' d='M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2m-1 15H7V5h10v12M9 7h6v2H9V7m0 4h6v2H9v-2m0 4h6v2H9v-2z'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<style>
         :root {
             --primary-color: #2a9d8f;
             --primary-dark-color: #218579;
@@ -906,1197 +902,1145 @@
         /* Font Awesome for Icons */
         @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css");
     </style>
-</head>
-
+<link href="manifest.json" rel="manifest"/></head>
 <body>
-    <div id="app-container">
-        <aside class="sidebar">
-            <button class="hamburger-menu" id="hamburger-menu"><i class="fas fa-bars"></i></button>
-            <h2>Bookshop Manager</h2>
-            <nav>
-                <ul>
-                    <li><a href="#dashboard" class="nav-link active"><i class="fas fa-home"></i> Dashboard</a></li>
-                    <li><a href="#books" class="nav-link"><i class="fas fa-book"></i> Books</a></li>
-                    <li><a href="#customers" class="nav-link"><i class="fas fa-users"></i> Customers</a></li>
-                    <li><a href="#suppliers" class="nav-link"><i class="fas fa-truck-moving"></i> Suppliers</a></li>
-                    <li><a href="#purchase-orders" class="nav-link"><i class="fas fa-boxes"></i> Purchase Orders</a>
-                    </li>
-                    <li><a href="#cart" class="nav-link"><i class="fas fa-shopping-cart"></i> Cart & Sales</a></li>
-                    <li><a href="#promotions" class="nav-link"><i class="fas fa-tag"></i> Promotions</a></li>
-                    <li><a href="#expenses" class="nav-link"><i class="fas fa-money-bill-wave"></i> Expenses</a></li>
-                    <li><a href="#reports" class="nav-link"><i class="fas fa-chart-line"></i> Reports</a></li>
-                    <li><a href="#backup-restore" class="nav-link"><i class="fas fa-database"></i> Backup/Restore</a>
-                    </li>
-                </ul>
-            </nav>
-            <div class="dark-mode-toggle">
-                <label for="dark-mode-switch">Dark Mode</label>
-                <label class="switch">
-                    <input type="checkbox" id="dark-mode-switch">
-                    <span class="slider"></span>
-                </label>
-            </div>
-        </aside>
-
-        <main class="content">
-            <section id="dashboard" class="page-content active">
-                <div class="page-header">
-                    <h1>Dashboard</h1>
-                </div>
-                <div class="dashboard-grid">
-                    <div class="dashboard-card">
-                        <h3>Total Books</h3>
-                        <p id="total-books-count">0</p>
-                    </div>
-                    <div class="dashboard-card">
-                        <h3>Total Customers</h3>
-                        <p id="total-customers-count">0</p>
-                    </div>
-                    <div class="dashboard-card">
-                        <h3>Books Low in Stock</h3>
-                        <p id="low-stock-count" class="danger">0</p>
-                    </div>
-                    <div class="dashboard-card">
-                        <h3>Today's Sales</h3>
-                        <p id="today-sales-total">PKR 0.00</p>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-header">Recent Sales</div>
-                    <div class="table-responsive">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Date</th>
-                                    <th>Customer</th>
-                                    <th>Items</th>
-                                    <th>Total</th>
-                                </tr>
-                            </thead>
-                            <tbody id="dashboard-recent-sales">
-                                <tr>
-                                    <td colspan="4">No recent sales.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-header">Low Stock Books</div>
-                    <div class="table-responsive">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Title</th>
-                                    <th>Author</th>
-                                    <th>Stock</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="dashboard-low-stock-books">
-                                <tr>
-                                    <td colspan="4">No books currently low in stock.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <section id="books" class="page-content">
-                <div class="page-header">
-                    <h1>Books Management</h1>
-                    <div style="display: flex; gap: 10px;">
-                        <button class="btn btn-primary" id="add-book-btn"><i class="fas fa-plus"></i> Add New
+<div id="app-container">
+<aside class="sidebar">
+<button class="hamburger-menu" id="hamburger-menu"><i class="fas fa-bars"></i></button>
+<h2>Bookshop Manager</h2>
+<nav>
+<ul>
+<li><a class="nav-link active" href="#dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+<li><a class="nav-link" href="#books"><i class="fas fa-book"></i> Books</a></li>
+<li><a class="nav-link" href="#customers"><i class="fas fa-users"></i> Customers</a></li>
+<li><a class="nav-link" href="#suppliers"><i class="fas fa-truck-moving"></i> Suppliers</a></li>
+<li><a class="nav-link" href="#purchase-orders"><i class="fas fa-boxes"></i> Purchase Orders</a>
+</li>
+<li><a class="nav-link" href="#cart"><i class="fas fa-shopping-cart"></i> Cart &amp; Sales</a></li>
+<li><a class="nav-link" href="#promotions"><i class="fas fa-tag"></i> Promotions</a></li>
+<li><a class="nav-link" href="#expenses"><i class="fas fa-money-bill-wave"></i> Expenses</a></li>
+<li><a class="nav-link" href="#reports"><i class="fas fa-chart-line"></i> Reports</a></li>
+<li><a class="nav-link" href="#backup-restore"><i class="fas fa-database"></i> Backup/Restore</a>
+</li>
+</ul>
+</nav>
+<div class="dark-mode-toggle">
+<label for="dark-mode-switch">Dark Mode</label>
+<label class="switch">
+<input id="dark-mode-switch" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+</aside>
+<main class="content">
+<section class="page-content active" id="dashboard">
+<div class="page-header">
+<h1>Dashboard</h1>
+</div>
+<div class="dashboard-grid">
+<div class="dashboard-card">
+<h3>Total Books</h3>
+<p id="total-books-count">0</p>
+</div>
+<div class="dashboard-card">
+<h3>Total Customers</h3>
+<p id="total-customers-count">0</p>
+</div>
+<div class="dashboard-card">
+<h3>Books Low in Stock</h3>
+<p class="danger" id="low-stock-count">0</p>
+</div>
+<div class="dashboard-card">
+<h3>Today's Sales</h3>
+<p id="today-sales-total">PKR 0.00</p>
+</div>
+</div>
+<div class="card">
+<div class="card-header">Recent Sales</div>
+<div class="table-responsive">
+<table class="data-table">
+<thead>
+<tr>
+<th>Date</th>
+<th>Customer</th>
+<th>Items</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody id="dashboard-recent-sales">
+<tr>
+<td colspan="4">No recent sales.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<div class="card-header">Low Stock Books</div>
+<div class="table-responsive">
+<table class="data-table">
+<thead>
+<tr>
+<th>Title</th>
+<th>Author</th>
+<th>Stock</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="dashboard-low-stock-books">
+<tr>
+<td colspan="4">No books currently low in stock.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="page-content" id="books">
+<div class="page-header">
+<h1>Books Management</h1>
+<div style="display: flex; gap: 10px;">
+<button class="btn btn-primary" id="add-book-btn"><i class="fas fa-plus"></i> Add New
                             Book</button>
-                        <button class="btn btn-secondary" id="export-books-btn"><i class="fas fa-download"></i> Export
+<button class="btn btn-secondary" id="export-books-btn"><i class="fas fa-download"></i> Export
                             Books</button>
-                        <button class="btn btn-secondary" id="import-books-btn"><i class="fas fa-upload"></i> Import
+<button class="btn btn-secondary" id="import-books-btn"><i class="fas fa-upload"></i> Import
                             Books</button>
-                    </div>
-                </div>
-                <div class="search-sort-controls card">
-                    <div class="form-group">
-                        <label for="book-search">Search Books</label>
-                        <input type="text" id="book-search" placeholder="Search by title, author, ISBN, category...">
-                    </div>
-                    <div class="form-group">
-                        <label for="book-sort">Sort By</label>
-                        <select id="book-sort">
-                            <option value="title-asc">Title (A-Z)</option>
-                            <option value="title-desc">Title (Z-A)</option>
-                            <option value="price-asc">Price (Low to High)</option>
-                            <option value="price-desc">Price (High to Low)</option>
-                            <option value="stock-asc">Stock (Low to High)</option>
-                            <option value="stock-desc">Stock (High to Low)</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="table-responsive card">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Cover</th>
-                                <th>Title</th>
-                                <th>Author</th>
-                                <th>Category</th>
-                                <th>ISBN</th>
-                                <th>Price</th>
-                                <th>Stock</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="books-list">
-                            <tr>
-                                <td colspan="8">No books found.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <div class="pagination" id="books-pagination">
-                        <button id="books-prev-page" disabled><i class="fas fa-chevron-left"></i> Previous</button>
-                        <span id="books-page-info">Page 1 of 1</span>
-                        <button id="books-next-page" disabled>Next <i class="fas fa-chevron-right"></i></button>
-                    </div>
-                </div>
-            </section>
-
-            <section id="customers" class="page-content">
-                <div class="page-header">
-                    <h1>Customers Management</h1>
-                    <div style="display: flex; gap: 10px;">
-                        <button class="btn btn-primary" id="add-customer-btn"><i class="fas fa-plus"></i> Add New
+</div>
+</div>
+<div class="search-sort-controls card">
+<div class="form-group">
+<label for="book-search">Search Books</label>
+<input id="book-search" placeholder="Search by title, author, ISBN, category..." type="text"/>
+</div>
+<div class="form-group">
+<label for="book-sort">Sort By</label>
+<select id="book-sort">
+<option value="title-asc">Title (A-Z)</option>
+<option value="title-desc">Title (Z-A)</option>
+<option value="price-asc">Price (Low to High)</option>
+<option value="price-desc">Price (High to Low)</option>
+<option value="stock-asc">Stock (Low to High)</option>
+<option value="stock-desc">Stock (High to Low)</option>
+</select>
+</div>
+</div>
+<div class="table-responsive card">
+<table class="data-table">
+<thead>
+<tr>
+<th>Cover</th>
+<th>Title</th>
+<th>Author</th>
+<th>Category</th>
+<th>ISBN</th>
+<th>Price</th>
+<th>Stock</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="books-list">
+<tr>
+<td colspan="8">No books found.</td>
+</tr>
+</tbody>
+</table>
+<div class="pagination" id="books-pagination">
+<button disabled="" id="books-prev-page"><i class="fas fa-chevron-left"></i> Previous</button>
+<span id="books-page-info">Page 1 of 1</span>
+<button disabled="" id="books-next-page">Next <i class="fas fa-chevron-right"></i></button>
+</div>
+</div>
+</section>
+<section class="page-content" id="customers">
+<div class="page-header">
+<h1>Customers Management</h1>
+<div style="display: flex; gap: 10px;">
+<button class="btn btn-primary" id="add-customer-btn"><i class="fas fa-plus"></i> Add New
                             Customer</button>
-                        <button class="btn btn-secondary" id="export-customers-btn"><i class="fas fa-download"></i>
+<button class="btn btn-secondary" id="export-customers-btn"><i class="fas fa-download"></i>
                             Export Customers</button>
-                        <button class="btn btn-secondary" id="import-customers-btn"><i class="fas fa-upload"></i>
+<button class="btn btn-secondary" id="import-customers-btn"><i class="fas fa-upload"></i>
                             Import
                             Customers</button>
-                    </div>
-                </div>
-                <div class="search-sort-controls card">
-                    <div class="form-group">
-                        <label for="customer-search">Search Customers</label>
-                        <input type="text" id="customer-search" placeholder="Search by name, email, phone...">
-                    </div>
-                    <div class="form-group">
-                        <label for="customer-filter-status">Status</label>
-                        <select id="customer-filter-status">
-                            <option value="active">Active</option>
-                            <option value="inactive">Inactive</option>
-                            <option value="all">All</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="table-responsive card">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Phone</th>
-                                <th>Email</th>
-                                <th>Address</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="customers-list">
-                            <tr>
-                                <td colspan="6">No customers found.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <div class="pagination" id="customers-pagination">
-                        <button id="customers-prev-page" disabled><i class="fas fa-chevron-left"></i> Previous</button>
-                        <span id="customers-page-info">Page 1 of 1</span>
-                        <button id="customers-next-page" disabled>Next <i class="fas fa-chevron-right"></i></button>
-                    </div>
-                </div>
-            </section>
-
-            <section id="suppliers" class="page-content">
-                <div class="page-header">
-                    <h1>Suppliers Management</h1>
-                    <div style="display: flex; gap: 10px;">
-                        <button class="btn btn-primary" id="add-supplier-btn"><i class="fas fa-plus"></i> Add New
+</div>
+</div>
+<div class="search-sort-controls card">
+<div class="form-group">
+<label for="customer-search">Search Customers</label>
+<input id="customer-search" placeholder="Search by name, email, phone..." type="text"/>
+</div>
+<div class="form-group">
+<label for="customer-filter-status">Status</label>
+<select id="customer-filter-status">
+<option value="active">Active</option>
+<option value="inactive">Inactive</option>
+<option value="all">All</option>
+</select>
+</div>
+</div>
+<div class="table-responsive card">
+<table class="data-table">
+<thead>
+<tr>
+<th>Name</th>
+<th>Phone</th>
+<th>Email</th>
+<th>Address</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="customers-list">
+<tr>
+<td colspan="6">No customers found.</td>
+</tr>
+</tbody>
+</table>
+<div class="pagination" id="customers-pagination">
+<button disabled="" id="customers-prev-page"><i class="fas fa-chevron-left"></i> Previous</button>
+<span id="customers-page-info">Page 1 of 1</span>
+<button disabled="" id="customers-next-page">Next <i class="fas fa-chevron-right"></i></button>
+</div>
+</div>
+</section>
+<section class="page-content" id="suppliers">
+<div class="page-header">
+<h1>Suppliers Management</h1>
+<div style="display: flex; gap: 10px;">
+<button class="btn btn-primary" id="add-supplier-btn"><i class="fas fa-plus"></i> Add New
                             Supplier</button>
-                        <button class="btn btn-secondary" id="export-suppliers-btn"><i class="fas fa-download"></i>
+<button class="btn btn-secondary" id="export-suppliers-btn"><i class="fas fa-download"></i>
                             Export Suppliers</button>
-                        <button class="btn btn-secondary" id="import-suppliers-btn"><i class="fas fa-upload"></i> Import
+<button class="btn btn-secondary" id="import-suppliers-btn"><i class="fas fa-upload"></i> Import
                             Suppliers</button>
-                    </div>
-                </div>
-                <div class="search-sort-controls card">
-                    <div class="form-group">
-                        <label for="supplier-search">Search Suppliers</label>
-                        <input type="text" id="supplier-search" placeholder="Search by name, contact, email...">
-                    </div>
-                </div>
-                <div class="table-responsive card">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Contact Person</th>
-                                <th>Phone</th>
-                                <th>Email</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="suppliers-list">
-                            <tr>
-                                <td colspan="5">No suppliers found.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <div class="pagination" id="suppliers-pagination">
-                        <button id="suppliers-prev-page" disabled><i class="fas fa-chevron-left"></i> Previous</button>
-                        <span id="suppliers-page-info">Page 1 of 1</span>
-                        <button id="suppliers-next-page" disabled>Next <i class="fas fa-chevron-right"></i></button>
-                    </div>
-                </div>
-            </section>
-
-            <section id="purchase-orders" class="page-content">
-                <div class="page-header">
-                    <h1>Purchase Orders</h1>
-                    <div style="display: flex; gap: 10px;">
-                        <button class="btn btn-primary" id="create-po-btn"><i class="fas fa-file-invoice"></i> Create
+</div>
+</div>
+<div class="search-sort-controls card">
+<div class="form-group">
+<label for="supplier-search">Search Suppliers</label>
+<input id="supplier-search" placeholder="Search by name, contact, email..." type="text"/>
+</div>
+</div>
+<div class="table-responsive card">
+<table class="data-table">
+<thead>
+<tr>
+<th>Name</th>
+<th>Contact Person</th>
+<th>Phone</th>
+<th>Email</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="suppliers-list">
+<tr>
+<td colspan="5">No suppliers found.</td>
+</tr>
+</tbody>
+</table>
+<div class="pagination" id="suppliers-pagination">
+<button disabled="" id="suppliers-prev-page"><i class="fas fa-chevron-left"></i> Previous</button>
+<span id="suppliers-page-info">Page 1 of 1</span>
+<button disabled="" id="suppliers-next-page">Next <i class="fas fa-chevron-right"></i></button>
+</div>
+</div>
+</section>
+<section class="page-content" id="purchase-orders">
+<div class="page-header">
+<h1>Purchase Orders</h1>
+<div style="display: flex; gap: 10px;">
+<button class="btn btn-primary" id="create-po-btn"><i class="fas fa-file-invoice"></i> Create
                             New
                             PO</button>
-                        <button class="btn btn-secondary" id="export-pos-btn"><i class="fas fa-download"></i> Export
+<button class="btn btn-secondary" id="export-pos-btn"><i class="fas fa-download"></i> Export
                             POs</button>
-                    </div>
-                </div>
-                <div class="search-sort-controls card">
-                    <div class="form-group">
-                        <input type="text" id="po-search" placeholder="Search by PO ID, supplier, status...">
-                    </div>
-                    <div class="form-group">
-                        <select id="po-status-filter">
-                            <option value="all">All Statuses</option>
-                            <option value="pending">Pending</option>
-                            <option value="ordered">Ordered</option>
-                            <option value="received">Received</option>
-                            <option value="cancelled">Cancelled</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="table-responsive card">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>PO ID</th>
-                                <th>Supplier</th>
-                                <th>Order Date</th>
-                                <th>Expected Date</th>
-                                <th>Status</th>
-                                <th>Total Items</th>
-                                <th>Total Cost</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="purchase-orders-list">
-                            <tr>
-                                <td colspan="8">No purchase orders found.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <div class="pagination" id="pos-pagination">
-                        <button id="pos-prev-page" disabled><i class="fas fa-chevron-left"></i> Previous</button>
-                        <span id="pos-page-info">Page 1 of 1</span>
-                        <button id="pos-next-page" disabled>Next <i class="fas fa-chevron-right"></i></button>
-                    </div>
-                </div>
-            </section>
-
-            <section id="cart" class="page-content">
-                <div class="page-header">
-                    <h1>Cart & Sales</h1>
-                    <div style="display: flex; gap: 10px;">
-                        <button class="btn btn-secondary" id="view-sales-history-btn"><i class="fas fa-history"></i>
+</div>
+</div>
+<div class="search-sort-controls card">
+<div class="form-group">
+<input id="po-search" placeholder="Search by PO ID, supplier, status..." type="text"/>
+</div>
+<div class="form-group">
+<select id="po-status-filter">
+<option value="all">All Statuses</option>
+<option value="pending">Pending</option>
+<option value="ordered">Ordered</option>
+<option value="received">Received</option>
+<option value="cancelled">Cancelled</option>
+</select>
+</div>
+</div>
+<div class="table-responsive card">
+<table class="data-table">
+<thead>
+<tr>
+<th>PO ID</th>
+<th>Supplier</th>
+<th>Order Date</th>
+<th>Expected Date</th>
+<th>Status</th>
+<th>Total Items</th>
+<th>Total Cost</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="purchase-orders-list">
+<tr>
+<td colspan="8">No purchase orders found.</td>
+</tr>
+</tbody>
+</table>
+<div class="pagination" id="pos-pagination">
+<button disabled="" id="pos-prev-page"><i class="fas fa-chevron-left"></i> Previous</button>
+<span id="pos-page-info">Page 1 of 1</span>
+<button disabled="" id="pos-next-page">Next <i class="fas fa-chevron-right"></i></button>
+</div>
+</div>
+</section>
+<section class="page-content" id="cart">
+<div class="page-header">
+<h1>Cart &amp; Sales</h1>
+<div style="display: flex; gap: 10px;">
+<button class="btn btn-secondary" id="view-sales-history-btn"><i class="fas fa-history"></i>
                             View Sales History</button>
-                        <button class="btn btn-secondary" id="export-sales-btn"><i class="fas fa-download"></i> Export
+<button class="btn btn-secondary" id="export-sales-btn"><i class="fas fa-download"></i> Export
                             Sales</button>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-header">Add Books to Cart</div>
-                    <div class="search-sort-controls" style="margin-top: 0;">
-                        <div class="form-group">
-                            <input type="text" id="book-to-cart-search" placeholder="Search book to add to cart...">
-                        </div>
-                    </div>
-                    <div class="table-responsive">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Title</th>
-                                    <th>Author</th>
-                                    <th>Price</th>
-                                    <th>Stock</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="books-for-cart-list">
-                                <tr>
-                                    <td colspan="5">No books found to add to cart.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <div class="pagination" id="books-for-cart-pagination">
-                            <button id="books-for-cart-prev-page" disabled><i class="fas fa-chevron-left"></i>
+</div>
+</div>
+<div class="card">
+<div class="card-header">Add Books to Cart</div>
+<div class="search-sort-controls" style="margin-top: 0;">
+<div class="form-group">
+<input id="book-to-cart-search" placeholder="Search book to add to cart..." type="text"/>
+</div>
+</div>
+<div class="table-responsive">
+<table class="data-table">
+<thead>
+<tr>
+<th>Title</th>
+<th>Author</th>
+<th>Price</th>
+<th>Stock</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="books-for-cart-list">
+<tr>
+<td colspan="5">No books found to add to cart.</td>
+</tr>
+</tbody>
+</table>
+<div class="pagination" id="books-for-cart-pagination">
+<button disabled="" id="books-for-cart-prev-page"><i class="fas fa-chevron-left"></i>
                                 Previous</button>
-                            <span id="books-for-cart-page-info">Page 1 of 1</span>
-                            <button id="books-for-cart-next-page" disabled>Next <i class="fas fa-chevron-right"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card" style="margin-top: 30px;">
-                    <div class="card-header">Current Cart (<span id="cart-total-items">0</span> items)</div>
-                    <div class="table-responsive">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Title</th>
-                                    <th>Price</th>
-                                    <th>Quantity</th>
-                                    <th>Discount</th>
-                                    <th>Subtotal</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="cart-items-table">
-                                <tr>
-                                    <td colspan="6">Cart is empty.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div id="cart-summary">
-                        <span>Total:</span>
-                        <span id="cart-grand-total">PKR 0.00</span>
-                    </div>
-                    <div id="cart-actions">
-                        <button class="btn btn-danger" id="clear-cart-btn" disabled><i class="fas fa-trash"></i> Clear
+<span id="books-for-cart-page-info">Page 1 of 1</span>
+<button disabled="" id="books-for-cart-next-page">Next <i class="fas fa-chevron-right"></i>
+</button>
+</div>
+</div>
+</div>
+<div class="card" style="margin-top: 30px;">
+<div class="card-header">Current Cart (<span id="cart-total-items">0</span> items)</div>
+<div class="table-responsive">
+<table class="data-table">
+<thead>
+<tr>
+<th>Title</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Discount</th>
+<th>Subtotal</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="cart-items-table">
+<tr>
+<td colspan="6">Cart is empty.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="cart-summary">
+<span>Total:</span>
+<span id="cart-grand-total">PKR 0.00</span>
+</div>
+<div id="cart-actions">
+<button class="btn btn-danger" disabled="" id="clear-cart-btn"><i class="fas fa-trash"></i> Clear
                             Cart</button>
-                        <button class="btn btn-success" id="checkout-btn" disabled><i
-                                class="fas fa-money-check-alt"></i> Checkout</button>
-                    </div>
-                </div>
-            </section>
-
-            <section id="promotions" class="page-content">
-                <div class="page-header">
-                    <h1>Promotions & Discounts</h1>
-                    <button class="btn btn-primary" id="add-promotion-btn"><i class="fas fa-plus"></i> Add New
+<button class="btn btn-success" disabled="" id="checkout-btn"><i class="fas fa-money-check-alt"></i> Checkout</button>
+</div>
+</div>
+</section>
+<section class="page-content" id="promotions">
+<div class="page-header">
+<h1>Promotions &amp; Discounts</h1>
+<button class="btn btn-primary" id="add-promotion-btn"><i class="fas fa-plus"></i> Add New
                         Promotion</button>
-                </div>
-                <div class="card">
-                    <div class="card-header">Active Promotions</div>
-                    <div class="table-responsive">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Code</th>
-                                    <th>Type</th>
-                                    <th>Value</th>
-                                    <th>Applies To</th>
-                                    <th>Start Date</th>
-                                    <th>End Date</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="promotions-list">
-                                <tr>
-                                    <td colspan="7">No promotions found.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <section id="expenses" class="page-content">
-                <div class="page-header">
-                    <h1>Expense Tracking</h1>
-                    <button class="btn btn-primary" id="add-expense-btn"><i class="fas fa-plus"></i> Add New
+</div>
+<div class="card">
+<div class="card-header">Active Promotions</div>
+<div class="table-responsive">
+<table class="data-table">
+<thead>
+<tr>
+<th>Code</th>
+<th>Type</th>
+<th>Value</th>
+<th>Applies To</th>
+<th>Start Date</th>
+<th>End Date</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="promotions-list">
+<tr>
+<td colspan="7">No promotions found.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="page-content" id="expenses">
+<div class="page-header">
+<h1>Expense Tracking</h1>
+<button class="btn btn-primary" id="add-expense-btn"><i class="fas fa-plus"></i> Add New
                         Expense</button>
-                </div>
-                <div class="search-sort-controls card">
-                    <div class="form-group">
-                        <input type="text" id="expense-search" placeholder="Search by description, category...">
-                    </div>
-                    <div class="form-group">
-                        <label for="expense-month-filter">Month</label>
-                        <input type="month" id="expense-month-filter">
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-header">Monthly Expenses: <span id="monthly-expenses-total">PKR 0.00</span></div>
-                    <div class="table-responsive">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Date</th>
-                                    <th>Category</th>
-                                    <th>Description</th>
-                                    <th>Amount</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="expenses-list">
-                                <tr>
-                                    <td colspan="5">No expenses recorded.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="pagination" id="expenses-pagination">
-                        <button id="expenses-prev-page" disabled><i class="fas fa-chevron-left"></i> Previous</button>
-                        <span id="expenses-page-info">Page 1 of 1</span>
-                        <button id="expenses-next-page" disabled>Next <i class="fas fa-chevron-right"></i></button>
-                    </div>
-                </div>
-            </section>
-
-
-            <section id="sales-history" class="page-content">
-                <div class="page-header">
-                    <h1>Sales History</h1>
-                    <button class="btn btn-secondary" id="back-to-cart-btn"><i class="fas fa-arrow-left"></i> Back to
+</div>
+<div class="search-sort-controls card">
+<div class="form-group">
+<input id="expense-search" placeholder="Search by description, category..." type="text"/>
+</div>
+<div class="form-group">
+<label for="expense-month-filter">Month</label>
+<input id="expense-month-filter" type="month"/>
+</div>
+</div>
+<div class="card">
+<div class="card-header">Monthly Expenses: <span id="monthly-expenses-total">PKR 0.00</span></div>
+<div class="table-responsive">
+<table class="data-table">
+<thead>
+<tr>
+<th>Date</th>
+<th>Category</th>
+<th>Description</th>
+<th>Amount</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="expenses-list">
+<tr>
+<td colspan="5">No expenses recorded.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pagination" id="expenses-pagination">
+<button disabled="" id="expenses-prev-page"><i class="fas fa-chevron-left"></i> Previous</button>
+<span id="expenses-page-info">Page 1 of 1</span>
+<button disabled="" id="expenses-next-page">Next <i class="fas fa-chevron-right"></i></button>
+</div>
+</div>
+</section>
+<section class="page-content" id="sales-history">
+<div class="page-header">
+<h1>Sales History</h1>
+<button class="btn btn-secondary" id="back-to-cart-btn"><i class="fas fa-arrow-left"></i> Back to
                         Cart</button>
-                </div>
-                <div class="search-sort-controls card">
-                    <div class="form-group">
-                        <input type="text" id="sale-search"
-                            placeholder="Search by customer name, book title, sale ID...">
-                    </div>
-                </div>
-                <div class="table-responsive card">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Sale ID</th>
-                                <th>Date</th>
-                                <th>Customer</th>
-                                <th>Items</th>
-                                <th>Total</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="sales-list">
-                            <tr>
-                                <td colspan="6">No sales recorded.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <div class="pagination" id="sales-pagination">
-                        <button id="sales-prev-page" disabled><i class="fas fa-chevron-left"></i> Previous</button>
-                        <span id="sales-page-info">Page 1 of 1</span>
-                        <button id="sales-next-page" disabled>Next <i class="fas fa-chevron-right"></i></button>
-                    </div>
-                </div>
-            </section>
-
-            <section id="reports" class="page-content">
-                <div class="page-header">
-                    <h1>Reports & Analytics</h1>
-                    <div style="display: flex; gap: 10px;">
-                        <button class="btn btn-secondary" id="export-current-report-btn" disabled><i
-                                class="fas fa-download"></i> Export Current Report</button>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-header">Generate Reports</div>
-                    <div class="report-filters">
-                        <div class="form-group">
-                            <label for="report-type">Report Type</label>
-                            <select id="report-type">
-                                <option value="sales-daily">Daily Sales</option>
-                                <option value="sales-weekly">Weekly Sales</option>
-                                <option value="sales-monthly">Monthly Sales</option>
-                                <option value="best-selling">Best-Selling Books</option>
-                                <option value="best-selling-authors">Best-Selling Authors</option>
-                                <option value="low-stock">Low Stock Books</option>
-                                <option value="expenses-summary">Expenses Summary</option>
-                            </select>
-                        </div>
-                        <div class="form-group" id="report-date-filter">
-                            <label for="report-date">Date</label>
-                            <input type="date" id="report-date">
-                        </div>
-                        <div class="form-group" id="report-month-filter">
-                            <label for="report-month">Month</label>
-                            <input type="month" id="report-month">
-                        </div>
-                        <div class="form-group" id="report-year-filter" style="display: none;">
-                            <label for="report-year">Year</label>
-                            <input type="number" id="report-year" min="2000" max="2100">
-                        </div>
-                    </div>
-                    <button class="btn btn-primary" id="generate-report-btn"><i class="fas fa-chart-bar"></i> Generate
+</div>
+<div class="search-sort-controls card">
+<div class="form-group">
+<input id="sale-search" placeholder="Search by customer name, book title, sale ID..." type="text"/>
+</div>
+</div>
+<div class="table-responsive card">
+<table class="data-table">
+<thead>
+<tr>
+<th>Sale ID</th>
+<th>Date</th>
+<th>Customer</th>
+<th>Items</th>
+<th>Total</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="sales-list">
+<tr>
+<td colspan="6">No sales recorded.</td>
+</tr>
+</tbody>
+</table>
+<div class="pagination" id="sales-pagination">
+<button disabled="" id="sales-prev-page"><i class="fas fa-chevron-left"></i> Previous</button>
+<span id="sales-page-info">Page 1 of 1</span>
+<button disabled="" id="sales-next-page">Next <i class="fas fa-chevron-right"></i></button>
+</div>
+</div>
+</section>
+<section class="page-content" id="reports">
+<div class="page-header">
+<h1>Reports &amp; Analytics</h1>
+<div style="display: flex; gap: 10px;">
+<button class="btn btn-secondary" disabled="" id="export-current-report-btn"><i class="fas fa-download"></i> Export Current Report</button>
+</div>
+</div>
+<div class="card">
+<div class="card-header">Generate Reports</div>
+<div class="report-filters">
+<div class="form-group">
+<label for="report-type">Report Type</label>
+<select id="report-type">
+<option value="sales-daily">Daily Sales</option>
+<option value="sales-weekly">Weekly Sales</option>
+<option value="sales-monthly">Monthly Sales</option>
+<option value="best-selling">Best-Selling Books</option>
+<option value="best-selling-authors">Best-Selling Authors</option>
+<option value="low-stock">Low Stock Books</option>
+<option value="expenses-summary">Expenses Summary</option>
+</select>
+</div>
+<div class="form-group" id="report-date-filter">
+<label for="report-date">Date</label>
+<input id="report-date" type="date"/>
+</div>
+<div class="form-group" id="report-month-filter">
+<label for="report-month">Month</label>
+<input id="report-month" type="month"/>
+</div>
+<div class="form-group" id="report-year-filter" style="display: none;">
+<label for="report-year">Year</label>
+<input id="report-year" max="2100" min="2000" type="number"/>
+</div>
+</div>
+<button class="btn btn-primary" id="generate-report-btn"><i class="fas fa-chart-bar"></i> Generate
                         Report</button>
-                </div>
-
-                <div class="card" style="margin-top: 30px;">
-                    <div class="card-header" id="report-results-header">Report Results</div>
-                    <div class="chart-container">
-                        <canvas id="report-chart"></canvas>
-                    </div>
-                    <div class="table-responsive">
-                        <table class="data-table" id="report-results-table">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Result</th>
-                                    <th>Value</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td colspan="3">Select a report type and generate to see results.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <section id="backup-restore" class="page-content">
-                <div class="page-header">
-                    <h1>Backup & Restore</h1>
-                </div>
-                <div class="card">
-                    <div class="card-header">Export All Data</div>
-                    <p>Export all your Bookshop Management data (Books, Customers, Sales, Suppliers, POs, Promotions,
+</div>
+<div class="card" style="margin-top: 30px;">
+<div class="card-header" id="report-results-header">Report Results</div>
+<div class="chart-container">
+<canvas id="report-chart"></canvas>
+</div>
+<div class="table-responsive">
+<table class="data-table" id="report-results-table">
+<thead>
+<tr>
+<th>#</th>
+<th>Result</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="3">Select a report type and generate to see results.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="page-content" id="backup-restore">
+<div class="page-header">
+<h1>Backup &amp; Restore</h1>
+</div>
+<div class="card">
+<div class="card-header">Export All Data</div>
+<p>Export all your Bookshop Management data (Books, Customers, Sales, Suppliers, POs, Promotions,
                         Expenses) as a JSON file. This file can
                         be used to restore your data later.</p>
-                    <button class="btn btn-primary" id="export-all-data-btn"><i class="fas fa-download"></i> Export All
+<button class="btn btn-primary" id="export-all-data-btn"><i class="fas fa-download"></i> Export All
                         Data</button>
-                </div>
-                <div class="card" style="margin-top: 30px;">
-                    <div class="card-header">Import All Data</div>
-                    <p>Import a previously exported JSON file to restore your Bookshop Management data. <strong>Warning:
+</div>
+<div class="card" style="margin-top: 30px;">
+<div class="card-header">Import All Data</div>
+<p>Import a previously exported JSON file to restore your Bookshop Management data. <strong>Warning:
                             This will overwrite ALL existing data!</strong></p>
-                    <div class="form-group">
-                        <label for="import-file">Select JSON File to Import</label>
-                        <input type="file" id="import-file" accept=".json">
-                    </div>
-                    <button class="btn btn-danger" id="import-all-data-btn" disabled><i class="fas fa-upload"></i>
+<div class="form-group">
+<label for="import-file">Select JSON File to Import</label>
+<input accept=".json" id="import-file" type="file"/>
+</div>
+<button class="btn btn-danger" disabled="" id="import-all-data-btn"><i class="fas fa-upload"></i>
                         Import All Data</button>
-                </div>
-            </section>
-        </main>
-    </div>
-
-    <!-- Modals -->
-    <div id="book-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="book-modal-title">Add New Book</h3>
-                <button class="modal-close"><i class="fas fa-times"></i></button>
-            </div>
-            <form id="book-form">
-                <input type="hidden" id="book-id">
-                <div class="flex-group">
-                    <div class="form-group">
-                        <label for="book-title">Title</label>
-                        <input type="text" id="book-title" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="book-author">Author</label>
-                        <input type="text" id="book-author" required>
-                    </div>
-                </div>
-                <div class="flex-group">
-                    <div class="form-group">
-                        <label for="book-category">Category</label>
-                        <input type="text" id="book-category" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="book-isbn">ISBN</label>
-                        <input type="text" id="book-isbn" required>
-                    </div>
-                </div>
-                <div class="flex-group">
-                    <div class="form-group">
-                        <label for="book-publisher">Publisher</label>
-                        <input type="text" id="book-publisher">
-                    </div>
-                    <div class="form-group">
-                        <label for="book-year">Year</label>
-                        <input type="number" id="book-year" min="1000" max="2100">
-                    </div>
-                </div>
-                <div class="flex-group">
-                    <div class="form-group">
-                        <label for="book-price">Price (PKR)</label>
-                        <input type="number" id="book-price" step="0.01" min="0" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="book-stock">Stock Quantity</label>
-                        <input type="number" id="book-stock" min="0" required>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="book-description">Description</label>
-                    <textarea id="book-description" rows="3"></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="book-cover-image">Cover Image</label>
-                    <input type="file" id="book-cover-image" accept="image/*">
-                    <div class="img-preview" id="book-cover-preview">
-                        <img src="" alt="Cover Preview" style="display: none;">
-                    </div>
-                </div>
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary modal-close">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Save Book</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="import-books-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Import Books</h3>
-                <button class="modal-close"><i class="fas fa-times"></i></button>
-            </div>
-            <form id="import-books-form">
-                <div class="form-group">
-                    <label for="import-books-file">Select JSON File to Import</label>
-                    <input type="file" id="import-books-file" accept=".json" required>
-                </div>
-                <div class="form-group">
-                    <label>If book with same ISBN exists:</label>
-                    <div>
-                        <input type="radio" id="import-books-skip" name="import-conflict-books" value="skip" checked>
-                        <label for="import-books-skip">Skip (default)</label>
-                    </div>
-                    <div>
-                        <input type="radio" id="import-books-update" name="import-conflict-books" value="update">
-                        <label for="import-books-update">Update existing book</label>
-                    </div>
-                </div>
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary modal-close">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Import Books</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="restock-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Restock Book</h3>
-                <button class="modal-close"><i class="fas fa-times"></i></button>
-            </div>
-            <form id="restock-form">
-                <input type="hidden" id="restock-book-id">
-                <div class="form-group">
-                    <label for="restock-book-title">Book Title</label>
-                    <input type="text" id="restock-book-title" readonly>
-                </div>
-                <div class="flex-group">
-                    <div class="form-group">
-                        <label for="restock-current-stock">Current Stock</label>
-                        <input type="number" id="restock-current-stock" readonly>
-                    </div>
-                    <div class="form-group">
-                        <label for="restock-quantity">Quantity to Add</label>
-                        <input type="number" id="restock-quantity" min="1" value="1" required>
-                    </div>
-                </div>
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary modal-close">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Restock</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="customer-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="customer-modal-title">Add New Customer</h3>
-                <button class="modal-close"><i class="fas fa-times"></i></button>
-            </div>
-            <form id="customer-form">
-                <input type="hidden" id="customer-id">
-                <div class="form-group">
-                    <label for="customer-name">Name</label>
-                    <input type="text" id="customer-name" required>
-                </div>
-                <div class="flex-group">
-                    <div class="form-group">
-                        <label for="customer-phone">Phone</label>
-                        <input type="tel" id="customer-phone">
-                    </div>
-                    <div class="form-group">
-                        <label for="customer-email">Email</label>
-                        <input type="email" id="customer-email">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="customer-address">Address</label>
-                    <textarea id="customer-address" rows="2"></textarea>
-                </div>
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary modal-close">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Save Customer</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="import-customers-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Import Customers</h3>
-                <button class="modal-close"><i class="fas fa-times"></i></button>
-            </div>
-            <form id="import-customers-form">
-                <div class="form-group">
-                    <label for="import-customers-file">Select JSON File to Import</label>
-                    <input type="file" id="import-customers-file" accept=".json" required>
-                </div>
-                <div class="form-group">
-                    <label>If customer with same email exists:</label>
-                    <div>
-                        <input type="radio" id="import-customers-skip" name="import-conflict-customers" value="skip"
-                            checked>
-                        <label for="import-customers-skip">Skip (default)</label>
-                    </div>
-                    <div>
-                        <input type="radio" id="import-customers-update" name="import-conflict-customers"
-                            value="update">
-                        <label for="import-customers-update">Update existing customer</label>
-                    </div>
-                </div>
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary modal-close">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Import Customers</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="customer-history-modal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 800px;">
-            <div class="modal-header">
-                <h3 id="customer-history-title">Purchase History for Customer</h3>
-                <button class="modal-close"><i class="fas fa-times"></i></button>
-            </div>
-            <div class="table-responsive">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>Sale ID</th>
-                            <th>Date</th>
-                            <th>Items</th>
-                            <th>Total</th>
-                        </tr>
-                    </thead>
-                    <tbody id="customer-history-list">
-                        <tr>
-                            <td colspan="4">No purchases found for this customer.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="form-actions" style="justify-content: center;">
-                <button type="button" class="btn btn-secondary modal-close">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="supplier-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="supplier-modal-title">Add New Supplier</h3>
-                <button class="modal-close"><i class="fas fa-times"></i></button>
-            </div>
-            <form id="supplier-form">
-                <input type="hidden" id="supplier-id">
-                <div class="form-group">
-                    <label for="supplier-name">Supplier Name</label>
-                    <input type="text" id="supplier-name" required>
-                </div>
-                <div class="form-group">
-                    <label for="supplier-contact-person">Contact Person</label>
-                    <input type="text" id="supplier-contact-person">
-                </div>
-                <div class="flex-group">
-                    <div class="form-group">
-                        <label for="supplier-phone">Phone</label>
-                        <input type="tel" id="supplier-phone">
-                    </div>
-                    <div class="form-group">
-                        <label for="supplier-email">Email</label>
-                        <input type="email" id="supplier-email">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="supplier-address">Address</label>
-                    <textarea id="supplier-address" rows="2"></textarea>
-                </div>
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary modal-close">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Save Supplier</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="import-suppliers-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Import Suppliers</h3>
-                <button class="modal-close"><i class="fas fa-times"></i></button>
-            </div>
-            <form id="import-suppliers-form">
-                <div class="form-group">
-                    <label for="import-suppliers-file">Select JSON File to Import</label>
-                    <input type="file" id="import-suppliers-file" accept=".json" required>
-                </div>
-                <div class="form-group">
-                    <label>If supplier with same email exists:</label>
-                    <div>
-                        <input type="radio" id="import-suppliers-skip" name="import-conflict-suppliers" value="skip"
-                            checked>
-                        <label for="import-suppliers-skip">Skip (default)</label>
-                    </div>
-                    <div>
-                        <input type="radio" id="import-suppliers-update" name="import-conflict-suppliers"
-                            value="update">
-                        <label for="import-suppliers-update">Update existing supplier</label>
-                    </div>
-                </div>
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary modal-close">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Import Suppliers</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-
-    <div id="purchase-order-modal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 800px;">
-            <div class="modal-header">
-                <h3 id="po-modal-title">Create New Purchase Order</h3>
-                <button class="modal-close"><i class="fas fa-times"></i></button>
-            </div>
-            <form id="po-form">
-                <input type="hidden" id="po-id">
-                <div class="flex-group">
-                    <div class="form-group">
-                        <label for="po-supplier">Supplier</label>
-                        <select id="po-supplier" required></select>
-                    </div>
-                    <div class="form-group">
-                        <label for="po-order-date">Order Date</label>
-                        <input type="date" id="po-order-date" required>
-                    </div>
-                </div>
-                <div class="flex-group">
-                    <div class="form-group">
-                        <label for="po-expected-date">Expected Delivery Date</label>
-                        <input type="date" id="po-expected-date">
-                    </div>
-                    <div class="form-group">
-                        <label for="po-status">Status</label>
-                        <select id="po-status">
-                            <option value="pending">Pending</option>
-                            <option value="ordered">Ordered</option>
-                            <option value="received">Received</option>
-                            <option value="cancelled">Cancelled</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="card-header" style="margin-top: 20px;">Order Items</div>
-                <div class="search-sort-controls">
-                    <div class="form-group item-picker">
-                        <label for="po-book-search">Add Book</label>
-                        <input type="text" id="po-book-search" placeholder="Search book to add..." autocomplete="off">
-                        <div id="po-book-search-results" class="item-picker-results"></div>
-                    </div>
-                </div>
-
-                <div class="table-responsive">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Book Title</th>
-                                <th>Quantity</th>
-                                <th>Unit Cost</th>
-                                <th>Subtotal</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="po-items-list">
-                            <tr>
-                                <td colspan="5">No items added to this purchase order.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div id="po-summary"
-                    style="margin-top: 15px; padding-top: 10px; border-top: 1px solid var(--border-color); text-align: right; font-weight: bold;">
+</div>
+</section>
+</main>
+</div>
+<!-- Modals -->
+<div class="modal-overlay" id="book-modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3 id="book-modal-title">Add New Book</h3>
+<button class="modal-close"><i class="fas fa-times"></i></button>
+</div>
+<form id="book-form">
+<input id="book-id" type="hidden"/>
+<div class="flex-group">
+<div class="form-group">
+<label for="book-title">Title</label>
+<input id="book-title" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="book-author">Author</label>
+<input id="book-author" required="" type="text"/>
+</div>
+</div>
+<div class="flex-group">
+<div class="form-group">
+<label for="book-category">Category</label>
+<input id="book-category" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="book-isbn">ISBN</label>
+<input id="book-isbn" required="" type="text"/>
+</div>
+</div>
+<div class="flex-group">
+<div class="form-group">
+<label for="book-publisher">Publisher</label>
+<input id="book-publisher" type="text"/>
+</div>
+<div class="form-group">
+<label for="book-year">Year</label>
+<input id="book-year" max="2100" min="1000" type="number"/>
+</div>
+</div>
+<div class="flex-group">
+<div class="form-group">
+<label for="book-price">Price (PKR)</label>
+<input id="book-price" min="0" required="" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label for="book-stock">Stock Quantity</label>
+<input id="book-stock" min="0" required="" type="number"/>
+</div>
+</div>
+<div class="form-group">
+<label for="book-description">Description</label>
+<textarea id="book-description" rows="3"></textarea>
+</div>
+<div class="form-group">
+<label for="book-cover-image">Cover Image</label>
+<input accept="image/*" id="book-cover-image" type="file"/>
+<div class="img-preview" id="book-cover-preview">
+<img alt="Cover Preview" src="" style="display: none;"/>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-secondary modal-close" type="button">Cancel</button>
+<button class="btn btn-primary" type="submit">Save Book</button>
+</div>
+</form>
+</div>
+</div>
+<div class="modal-overlay" id="import-books-modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3>Import Books</h3>
+<button class="modal-close"><i class="fas fa-times"></i></button>
+</div>
+<form id="import-books-form">
+<div class="form-group">
+<label for="import-books-file">Select JSON File to Import</label>
+<input accept=".json" id="import-books-file" required="" type="file"/>
+</div>
+<div class="form-group">
+<label>If book with same ISBN exists:</label>
+<div>
+<input checked="" id="import-books-skip" name="import-conflict-books" type="radio" value="skip"/>
+<label for="import-books-skip">Skip (default)</label>
+</div>
+<div>
+<input id="import-books-update" name="import-conflict-books" type="radio" value="update"/>
+<label for="import-books-update">Update existing book</label>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-secondary modal-close" type="button">Cancel</button>
+<button class="btn btn-primary" type="submit">Import Books</button>
+</div>
+</form>
+</div>
+</div>
+<div class="modal-overlay" id="restock-modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3>Restock Book</h3>
+<button class="modal-close"><i class="fas fa-times"></i></button>
+</div>
+<form id="restock-form">
+<input id="restock-book-id" type="hidden"/>
+<div class="form-group">
+<label for="restock-book-title">Book Title</label>
+<input id="restock-book-title" readonly="" type="text"/>
+</div>
+<div class="flex-group">
+<div class="form-group">
+<label for="restock-current-stock">Current Stock</label>
+<input id="restock-current-stock" readonly="" type="number"/>
+</div>
+<div class="form-group">
+<label for="restock-quantity">Quantity to Add</label>
+<input id="restock-quantity" min="1" required="" type="number" value="1"/>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-secondary modal-close" type="button">Cancel</button>
+<button class="btn btn-primary" type="submit">Restock</button>
+</div>
+</form>
+</div>
+</div>
+<div class="modal-overlay" id="customer-modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3 id="customer-modal-title">Add New Customer</h3>
+<button class="modal-close"><i class="fas fa-times"></i></button>
+</div>
+<form id="customer-form">
+<input id="customer-id" type="hidden"/>
+<div class="form-group">
+<label for="customer-name">Name</label>
+<input id="customer-name" required="" type="text"/>
+</div>
+<div class="flex-group">
+<div class="form-group">
+<label for="customer-phone">Phone</label>
+<input id="customer-phone" type="tel"/>
+</div>
+<div class="form-group">
+<label for="customer-email">Email</label>
+<input id="customer-email" type="email"/>
+</div>
+</div>
+<div class="form-group">
+<label for="customer-address">Address</label>
+<textarea id="customer-address" rows="2"></textarea>
+</div>
+<div class="form-actions">
+<button class="btn btn-secondary modal-close" type="button">Cancel</button>
+<button class="btn btn-primary" type="submit">Save Customer</button>
+</div>
+</form>
+</div>
+</div>
+<div class="modal-overlay" id="import-customers-modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3>Import Customers</h3>
+<button class="modal-close"><i class="fas fa-times"></i></button>
+</div>
+<form id="import-customers-form">
+<div class="form-group">
+<label for="import-customers-file">Select JSON File to Import</label>
+<input accept=".json" id="import-customers-file" required="" type="file"/>
+</div>
+<div class="form-group">
+<label>If customer with same email exists:</label>
+<div>
+<input checked="" id="import-customers-skip" name="import-conflict-customers" type="radio" value="skip"/>
+<label for="import-customers-skip">Skip (default)</label>
+</div>
+<div>
+<input id="import-customers-update" name="import-conflict-customers" type="radio" value="update"/>
+<label for="import-customers-update">Update existing customer</label>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-secondary modal-close" type="button">Cancel</button>
+<button class="btn btn-primary" type="submit">Import Customers</button>
+</div>
+</form>
+</div>
+</div>
+<div class="modal-overlay" id="customer-history-modal">
+<div class="modal-content" style="max-width: 800px;">
+<div class="modal-header">
+<h3 id="customer-history-title">Purchase History for Customer</h3>
+<button class="modal-close"><i class="fas fa-times"></i></button>
+</div>
+<div class="table-responsive">
+<table class="data-table">
+<thead>
+<tr>
+<th>Sale ID</th>
+<th>Date</th>
+<th>Items</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody id="customer-history-list">
+<tr>
+<td colspan="4">No purchases found for this customer.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="form-actions" style="justify-content: center;">
+<button class="btn btn-secondary modal-close" type="button">Close</button>
+</div>
+</div>
+</div>
+<div class="modal-overlay" id="supplier-modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3 id="supplier-modal-title">Add New Supplier</h3>
+<button class="modal-close"><i class="fas fa-times"></i></button>
+</div>
+<form id="supplier-form">
+<input id="supplier-id" type="hidden"/>
+<div class="form-group">
+<label for="supplier-name">Supplier Name</label>
+<input id="supplier-name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="supplier-contact-person">Contact Person</label>
+<input id="supplier-contact-person" type="text"/>
+</div>
+<div class="flex-group">
+<div class="form-group">
+<label for="supplier-phone">Phone</label>
+<input id="supplier-phone" type="tel"/>
+</div>
+<div class="form-group">
+<label for="supplier-email">Email</label>
+<input id="supplier-email" type="email"/>
+</div>
+</div>
+<div class="form-group">
+<label for="supplier-address">Address</label>
+<textarea id="supplier-address" rows="2"></textarea>
+</div>
+<div class="form-actions">
+<button class="btn btn-secondary modal-close" type="button">Cancel</button>
+<button class="btn btn-primary" type="submit">Save Supplier</button>
+</div>
+</form>
+</div>
+</div>
+<div class="modal-overlay" id="import-suppliers-modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3>Import Suppliers</h3>
+<button class="modal-close"><i class="fas fa-times"></i></button>
+</div>
+<form id="import-suppliers-form">
+<div class="form-group">
+<label for="import-suppliers-file">Select JSON File to Import</label>
+<input accept=".json" id="import-suppliers-file" required="" type="file"/>
+</div>
+<div class="form-group">
+<label>If supplier with same email exists:</label>
+<div>
+<input checked="" id="import-suppliers-skip" name="import-conflict-suppliers" type="radio" value="skip"/>
+<label for="import-suppliers-skip">Skip (default)</label>
+</div>
+<div>
+<input id="import-suppliers-update" name="import-conflict-suppliers" type="radio" value="update"/>
+<label for="import-suppliers-update">Update existing supplier</label>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-secondary modal-close" type="button">Cancel</button>
+<button class="btn btn-primary" type="submit">Import Suppliers</button>
+</div>
+</form>
+</div>
+</div>
+<div class="modal-overlay" id="purchase-order-modal">
+<div class="modal-content" style="max-width: 800px;">
+<div class="modal-header">
+<h3 id="po-modal-title">Create New Purchase Order</h3>
+<button class="modal-close"><i class="fas fa-times"></i></button>
+</div>
+<form id="po-form">
+<input id="po-id" type="hidden"/>
+<div class="flex-group">
+<div class="form-group">
+<label for="po-supplier">Supplier</label>
+<select id="po-supplier" required=""></select>
+</div>
+<div class="form-group">
+<label for="po-order-date">Order Date</label>
+<input id="po-order-date" required="" type="date"/>
+</div>
+</div>
+<div class="flex-group">
+<div class="form-group">
+<label for="po-expected-date">Expected Delivery Date</label>
+<input id="po-expected-date" type="date"/>
+</div>
+<div class="form-group">
+<label for="po-status">Status</label>
+<select id="po-status">
+<option value="pending">Pending</option>
+<option value="ordered">Ordered</option>
+<option value="received">Received</option>
+<option value="cancelled">Cancelled</option>
+</select>
+</div>
+</div>
+<div class="card-header" style="margin-top: 20px;">Order Items</div>
+<div class="search-sort-controls">
+<div class="form-group item-picker">
+<label for="po-book-search">Add Book</label>
+<input autocomplete="off" id="po-book-search" placeholder="Search book to add..." type="text"/>
+<div class="item-picker-results" id="po-book-search-results"></div>
+</div>
+</div>
+<div class="table-responsive">
+<table class="data-table">
+<thead>
+<tr>
+<th>Book Title</th>
+<th>Quantity</th>
+<th>Unit Cost</th>
+<th>Subtotal</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="po-items-list">
+<tr>
+<td colspan="5">No items added to this purchase order.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="po-summary" style="margin-top: 15px; padding-top: 10px; border-top: 1px solid var(--border-color); text-align: right; font-weight: bold;">
                     Total Cost: <span id="po-grand-total">PKR 0.00</span>
-                </div>
-
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary modal-close">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Save Purchase Order</button>
-                    <button type="button" class="btn btn-success" id="receive-po-btn" style="display: none;"><i
-                            class="fas fa-check-double"></i> Receive Order</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="checkout-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Checkout</h3>
-                <button class="modal-close"><i class="fas fa-times"></i></button>
-            </div>
-            <form id="checkout-form">
-                <div class="form-group">
-                    <label for="checkout-customer">Select Customer (Optional)</label>
-                    <select id="checkout-customer">
-                        <option value="">Guest Customer</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="checkout-promotion-code">Promotion Code (Optional)</label>
-                    <input type="text" id="checkout-promotion-code" placeholder="Enter promo code">
-                    <button type="button" class="btn btn-sm btn-info" id="apply-promo-btn"
-                        style="margin-top: 5px;">Apply</button>
-                </div>
-                <div class="form-group">
-                    <label for="checkout-subtotal">Subtotal</label>
-                    <input type="text" id="checkout-subtotal" readonly>
-                </div>
-                <div class="form-group" id="checkout-discount-display" style="display: none;">
-                    <label for="checkout-discount">Discount Applied</label>
-                    <input type="text" id="checkout-discount" readonly>
-                </div>
-                <div class="form-group">
-                    <label for="checkout-total">Total Amount</label>
-                    <input type="text" id="checkout-total" readonly>
-                </div>
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary modal-close">Cancel</button>
-                    <button type="submit" class="btn btn-success">Complete Sale</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="receipt-modal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 450px;">
-            <div class="modal-header">
-                <h3>Sale Receipt</h3>
-                <button class="modal-close"><i class="fas fa-times"></i></button>
-            </div>
-            <div id="receipt-content" style="font-family: monospace; font-size: 0.9em; line-height: 1.4;">
-                <p style="text-align: center; font-size: 1.2em; font-weight: bold; margin-bottom: 10px;">Bookshop
+</div>
+<div class="form-actions">
+<button class="btn btn-secondary modal-close" type="button">Cancel</button>
+<button class="btn btn-primary" type="submit">Save Purchase Order</button>
+<button class="btn btn-success" id="receive-po-btn" style="display: none;" type="button"><i class="fas fa-check-double"></i> Receive Order</button>
+</div>
+</form>
+</div>
+</div>
+<div class="modal-overlay" id="checkout-modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3>Checkout</h3>
+<button class="modal-close"><i class="fas fa-times"></i></button>
+</div>
+<form id="checkout-form">
+<div class="form-group">
+<label for="checkout-customer">Select Customer (Optional)</label>
+<select id="checkout-customer">
+<option value="">Guest Customer</option>
+</select>
+</div>
+<div class="form-group">
+<label for="checkout-promotion-code">Promotion Code (Optional)</label>
+<input id="checkout-promotion-code" placeholder="Enter promo code" type="text"/>
+<button class="btn btn-sm btn-info" id="apply-promo-btn" style="margin-top: 5px;" type="button">Apply</button>
+</div>
+<div class="form-group">
+<label for="checkout-subtotal">Subtotal</label>
+<input id="checkout-subtotal" readonly="" type="text"/>
+</div>
+<div class="form-group" id="checkout-discount-display" style="display: none;">
+<label for="checkout-discount">Discount Applied</label>
+<input id="checkout-discount" readonly="" type="text"/>
+</div>
+<div class="form-group">
+<label for="checkout-total">Total Amount</label>
+<input id="checkout-total" readonly="" type="text"/>
+</div>
+<div class="form-actions">
+<button class="btn btn-secondary modal-close" type="button">Cancel</button>
+<button class="btn btn-success" type="submit">Complete Sale</button>
+</div>
+</form>
+</div>
+</div>
+<div class="modal-overlay" id="receipt-modal">
+<div class="modal-content" style="max-width: 450px;">
+<div class="modal-header">
+<h3>Sale Receipt</h3>
+<button class="modal-close"><i class="fas fa-times"></i></button>
+</div>
+<div id="receipt-content" style="font-family: monospace; font-size: 0.9em; line-height: 1.4;">
+<p style="text-align: center; font-size: 1.2em; font-weight: bold; margin-bottom: 10px;">Bookshop
                     Receipt</p>
-                <hr style="border: 1px dashed var(--border-color); margin: 10px 0;">
-                <p><strong>Sale ID:</strong> <span id="receipt-sale-id"></span></p>
-                <p><strong>Date:</strong> <span id="receipt-date"></span></p>
-                <p><strong>Customer:</strong> <span id="receipt-customer"></span></p>
-                <hr style="border: 1px dashed var(--border-color); margin: 10px 0;">
-                <p style="font-weight: bold;">Items:</p>
-                <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
-                    <thead>
-                        <tr>
-                            <th style="text-align: left; padding: 2px 0;">Book</th>
-                            <th style="text-align: right; padding: 2px 0;">Qty</th>
-                            <th style="text-align: right; padding: 2px 0;">Price</th>
-                            <th style="text-align: right; padding: 2px 0;">Total</th>
-                        </tr>
-                    </thead>
-                    <tbody id="receipt-items-list">
-                    </tbody>
-                </table>
-                <hr style="border: 1px dashed var(--border-color); margin: 10px 0;">
-                <p style="text-align: right;">Subtotal: <span id="receipt-subtotal"></span></p>
-                <p style="text-align: right; display: none;" id="receipt-discount-line">Discount: <span
-                        id="receipt-discount-value"></span></p>
-                <p style="font-size: 1.1em; font-weight: bold; text-align: right;">Total: <span
-                        id="receipt-grand-total"></span></p>
-                <hr style="border: 1px dashed var(--border-color); margin: 10px 0;">
-                <p style="text-align: center; margin-top: 15px;">Thank you for your purchase!</p>
-            </div>
-            <div class="form-actions" style="margin-top: 20px;">
-                <button type="button" class="btn btn-secondary modal-close">Close</button>
-                <button type="button" class="btn btn-info" id="print-receipt-btn"><i class="fas fa-print"></i>
+<hr style="border: 1px dashed var(--border-color); margin: 10px 0;"/>
+<p><strong>Sale ID:</strong> <span id="receipt-sale-id"></span></p>
+<p><strong>Date:</strong> <span id="receipt-date"></span></p>
+<p><strong>Customer:</strong> <span id="receipt-customer"></span></p>
+<hr style="border: 1px dashed var(--border-color); margin: 10px 0;"/>
+<p style="font-weight: bold;">Items:</p>
+<table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+<thead>
+<tr>
+<th style="text-align: left; padding: 2px 0;">Book</th>
+<th style="text-align: right; padding: 2px 0;">Qty</th>
+<th style="text-align: right; padding: 2px 0;">Price</th>
+<th style="text-align: right; padding: 2px 0;">Total</th>
+</tr>
+</thead>
+<tbody id="receipt-items-list">
+</tbody>
+</table>
+<hr style="border: 1px dashed var(--border-color); margin: 10px 0;"/>
+<p style="text-align: right;">Subtotal: <span id="receipt-subtotal"></span></p>
+<p id="receipt-discount-line" style="text-align: right; display: none;">Discount: <span id="receipt-discount-value"></span></p>
+<p style="font-size: 1.1em; font-weight: bold; text-align: right;">Total: <span id="receipt-grand-total"></span></p>
+<hr style="border: 1px dashed var(--border-color); margin: 10px 0;"/>
+<p style="text-align: center; margin-top: 15px;">Thank you for your purchase!</p>
+</div>
+<div class="form-actions" style="margin-top: 20px;">
+<button class="btn btn-secondary modal-close" type="button">Close</button>
+<button class="btn btn-info" id="print-receipt-btn" type="button"><i class="fas fa-print"></i>
                     Print</button>
-                <button type="button" class="btn btn-success" id="download-receipt-btn"><i class="fas fa-download"></i>
+<button class="btn btn-success" id="download-receipt-btn" type="button"><i class="fas fa-download"></i>
                     Download PDF</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="view-sale-modal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 600px;">
-            <div class="modal-header">
-                <h3>Sale Details</h3>
-                <button class="modal-close"><i class="fas fa-times"></i></button>
-            </div>
-            <div id="sale-details-content">
-                <p><strong>Sale ID:</strong> <span id="sale-details-id"></span></p>
-                <p><strong>Date:</strong> <span id="sale-details-date"></span></p>
-                <p><strong>Customer:</strong> <span id="sale-details-customer"></span></p>
-                <p style="font-weight: bold; margin-top: 15px;">Items:</p>
-                <div class="table-responsive">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Book</th>
-                                <th>Qty</th>
-                                <th>Price</th>
-                                <th>Discount</th>
-                                <th>Subtotal</th>
-                            </tr>
-                        </thead>
-                        <tbody id="sale-details-items">
-                        </tbody>
-                    </table>
-                </div>
-                <p style="font-size: 1.1em; font-weight: bold; text-align: right; margin-top: 15px;">Subtotal: <span
-                        id="sale-details-subtotal"></span></p>
-                <p style="font-size: 1.1em; font-weight: bold; text-align: right;" id="sale-details-discount-line">
+</div>
+</div>
+</div>
+<div class="modal-overlay" id="view-sale-modal">
+<div class="modal-content" style="max-width: 600px;">
+<div class="modal-header">
+<h3>Sale Details</h3>
+<button class="modal-close"><i class="fas fa-times"></i></button>
+</div>
+<div id="sale-details-content">
+<p><strong>Sale ID:</strong> <span id="sale-details-id"></span></p>
+<p><strong>Date:</strong> <span id="sale-details-date"></span></p>
+<p><strong>Customer:</strong> <span id="sale-details-customer"></span></p>
+<p style="font-weight: bold; margin-top: 15px;">Items:</p>
+<div class="table-responsive">
+<table class="data-table">
+<thead>
+<tr>
+<th>Book</th>
+<th>Qty</th>
+<th>Price</th>
+<th>Discount</th>
+<th>Subtotal</th>
+</tr>
+</thead>
+<tbody id="sale-details-items">
+</tbody>
+</table>
+</div>
+<p style="font-size: 1.1em; font-weight: bold; text-align: right; margin-top: 15px;">Subtotal: <span id="sale-details-subtotal"></span></p>
+<p id="sale-details-discount-line" style="font-size: 1.1em; font-weight: bold; text-align: right;">
                     Discount:
                     <span id="sale-details-discount-value"></span>
-                </p>
-                <p style="font-size: 1.1em; font-weight: bold; text-align: right;">Total: <span
-                        id="sale-details-total"></span></p>
-            </div>
-            <div class="form-actions" style="margin-top: 20px;">
-                <button type="button" class="btn btn-secondary modal-close">Close</button>
-                <button type="button" class="btn btn-info" id="reprint-receipt-btn"><i class="fas fa-print"></i> Print
+</p>
+<p style="font-size: 1.1em; font-weight: bold; text-align: right;">Total: <span id="sale-details-total"></span></p>
+</div>
+<div class="form-actions" style="margin-top: 20px;">
+<button class="btn btn-secondary modal-close" type="button">Close</button>
+<button class="btn btn-info" id="reprint-receipt-btn" type="button"><i class="fas fa-print"></i> Print
                     Receipt</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="promotion-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="promotion-modal-title">Add New Promotion</h3>
-                <button class="modal-close"><i class="fas fa-times"></i></button>
-            </div>
-            <form id="promotion-form">
-                <input type="hidden" id="promotion-id">
-                <div class="form-group">
-                    <label for="promotion-code">Promotion Code</label>
-                    <input type="text" id="promotion-code" required>
-                </div>
-                <div class="promotion-type-toggle">
-                    <button type="button" id="promo-type-percentage" class="btn btn-secondary active"
-                        data-type="percentage">Percentage Off</button>
-                    <button type="button" id="promo-type-fixed" class="btn btn-secondary" data-type="fixed">Fixed
+</div>
+</div>
+</div>
+<div class="modal-overlay" id="promotion-modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3 id="promotion-modal-title">Add New Promotion</h3>
+<button class="modal-close"><i class="fas fa-times"></i></button>
+</div>
+<form id="promotion-form">
+<input id="promotion-id" type="hidden"/>
+<div class="form-group">
+<label for="promotion-code">Promotion Code</label>
+<input id="promotion-code" required="" type="text"/>
+</div>
+<div class="promotion-type-toggle">
+<button class="btn btn-secondary active" data-type="percentage" id="promo-type-percentage" type="button">Percentage Off</button>
+<button class="btn btn-secondary" data-type="fixed" id="promo-type-fixed" type="button">Fixed
                         Amount Off</button>
-                </div>
-                <input type="hidden" id="promotion-type" value="percentage">
-                <div class="form-group">
-                    <label for="promotion-value">Discount Value</label>
-                    <input type="number" id="promotion-value" min="0" step="0.01" required>
-                </div>
-                <div class="form-group">
-                    <label for="promotion-applies-to">Applies To</label>
-                    <select id="promotion-applies-to" required>
-                        <option value="all">Entire Order</option>
-                        <option value="specific-book">Specific Book</option>
-                        <option value="specific-category">Specific Category</option>
-                    </select>
-                </div>
-                <div class="form-group" id="promotion-book-group" style="display: none;">
-                    <label for="promotion-book-id">Select Book</label>
-                    <select id="promotion-book-id"></select>
-                </div>
-                <div class="form-group" id="promotion-category-group" style="display: none;">
-                    <label for="promotion-category">Select Category</label>
-                    <input type="text" id="promotion-category" list="book-categories-datalist">
-                    <datalist id="book-categories-datalist"></datalist>
-                </div>
-                <div class="flex-group">
-                    <div class="form-group">
-                        <label for="promotion-start-date">Start Date</label>
-                        <input type="date" id="promotion-start-date" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="promotion-end-date">End Date</label>
-                        <input type="date" id="promotion-end-date">
-                    </div>
-                </div>
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary modal-close">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Save Promotion</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="expense-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="expense-modal-title">Add New Expense</h3>
-                <button class="modal-close"><i class="fas fa-times"></i></button>
-            </div>
-            <form id="expense-form">
-                <input type="hidden" id="expense-id">
-                <div class="form-group">
-                    <label for="expense-date">Date</label>
-                    <input type="date" id="expense-date" required>
-                </div>
-                <div class="form-group">
-                    <label for="expense-category">Category</label>
-                    <input type="text" id="expense-category" list="expense-categories-datalist" required>
-                    <datalist id="expense-categories-datalist">
-                        <option value="Rent">
-                        <option value="Utilities">
-                        <option value="Salaries">
-                        <option value="Marketing">
-                        <option value="Supplies">
-                        <option value="Maintenance">
-                        <option value="Other">
-                    </datalist>
-                </div>
-                <div class="form-group">
-                    <label for="expense-description">Description</label>
-                    <textarea id="expense-description" rows="2"></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="expense-amount">Amount (PKR)</label>
-                    <input type="number" id="expense-amount" min="0" step="0.01" required>
-                </div>
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary modal-close">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Save Expense</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-
-    <!-- Toast Container -->
-    <div id="toast-container"></div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script>
+</div>
+<input id="promotion-type" type="hidden" value="percentage"/>
+<div class="form-group">
+<label for="promotion-value">Discount Value</label>
+<input id="promotion-value" min="0" required="" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label for="promotion-applies-to">Applies To</label>
+<select id="promotion-applies-to" required="">
+<option value="all">Entire Order</option>
+<option value="specific-book">Specific Book</option>
+<option value="specific-category">Specific Category</option>
+</select>
+</div>
+<div class="form-group" id="promotion-book-group" style="display: none;">
+<label for="promotion-book-id">Select Book</label>
+<select id="promotion-book-id"></select>
+</div>
+<div class="form-group" id="promotion-category-group" style="display: none;">
+<label for="promotion-category">Select Category</label>
+<input id="promotion-category" list="book-categories-datalist" type="text"/>
+<datalist id="book-categories-datalist"></datalist>
+</div>
+<div class="flex-group">
+<div class="form-group">
+<label for="promotion-start-date">Start Date</label>
+<input id="promotion-start-date" required="" type="date"/>
+</div>
+<div class="form-group">
+<label for="promotion-end-date">End Date</label>
+<input id="promotion-end-date" type="date"/>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-secondary modal-close" type="button">Cancel</button>
+<button class="btn btn-primary" type="submit">Save Promotion</button>
+</div>
+</form>
+</div>
+</div>
+<div class="modal-overlay" id="expense-modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3 id="expense-modal-title">Add New Expense</h3>
+<button class="modal-close"><i class="fas fa-times"></i></button>
+</div>
+<form id="expense-form">
+<input id="expense-id" type="hidden"/>
+<div class="form-group">
+<label for="expense-date">Date</label>
+<input id="expense-date" required="" type="date"/>
+</div>
+<div class="form-group">
+<label for="expense-category">Category</label>
+<input id="expense-category" list="expense-categories-datalist" required="" type="text"/>
+<datalist id="expense-categories-datalist">
+<option value="Rent">
+<option value="Utilities">
+<option value="Salaries">
+<option value="Marketing">
+<option value="Supplies">
+<option value="Maintenance">
+<option value="Other">
+</option></option></option></option></option></option></option></datalist>
+</div>
+<div class="form-group">
+<label for="expense-description">Description</label>
+<textarea id="expense-description" rows="2"></textarea>
+</div>
+<div class="form-group">
+<label for="expense-amount">Amount (PKR)</label>
+<input id="expense-amount" min="0" required="" step="0.01" type="number"/>
+</div>
+<div class="form-actions">
+<button class="btn btn-secondary modal-close" type="button">Cancel</button>
+<button class="btn btn-primary" type="submit">Save Expense</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Toast Container -->
+<div id="toast-container"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
         const DB_NAME = 'bookshopDB';
         const DB_VERSION = 2; // Incremented DB version for new stores
         const OBJECT_STORES = {
@@ -6018,6 +5962,5 @@
 
         setupEventListeners();
     </script>
-</body>
-
+<script src="./pwa-register.js" type="module"></script></body>
 </html>
